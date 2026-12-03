@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SpendWise</string>
+    <string name="tagline">Track smart. Spend wise.</string>
+    <string name="logo_desc">SpendWise logo</string>
+
+    <!-- Common -->
+    <string name="hint_email">Email address</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_name">Full name</string>
+    <string name="hint_confirm_password">Confirm password</string>
+    <string name="hint_new_password">New password</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_register">Register</string>
+    <string name="btn_create_account">Create account</string>
+    <string name="btn_back_login">Back to Login</string>
+    <string name="btn_cancel">Cancel</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to manage your student budget</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="no_account">Don\'t have an account?</string>
+    <string name="demo_hint">Demo account\nstudent@uni.edu / Student@123</string>
+    <string name="msg_login_success">Login successful</string>
+
+    <!-- Register -->
+    <string name="register_title">Create account</string>
+    <string name="register_subtitle">Join SpendWise and take control of your money</string>
+    <string name="msg_register_success">Account created! Please log in.</string>
+
+    <!-- Forgot / Reset -->
+    <string name="forgot_title">Forgot password?</string>
+    <string name="forgot_subtitle">Enter your registered email and we\'ll send you a recovery link.</string>
+    <string name="btn_send_link">Send recovery link</string>
+    <string name="dialog_recovery_title">Recovery link sent</string>
+    <string name="dialog_recovery_message">A password reset link has been sent to %1$s.\n\n(Simulated - no real email is sent)</string>
+    <string name="dialog_open_reset">Open reset screen</string>
+    <string name="reset_title">Reset password</string>
+    <string name="reset_subtitle">Choose a strong new password for your account.</string>
+    <string name="btn_reset">Update password</string>
+    <string name="msg_password_updated">Password updated! Please log in.</string>
+
+    <!-- Dashboard & Summaries -->
+    <string name="dashboard_greeting">Hello, %1$s</string>
+    <string name="dashboard_subtitle">Here\'s your spending snapshot</string>
+    <string name="summary_title">This month</string>
+    <string name="summary_spent">Rs. 12,450 spent of Rs. 20,000</string>
+    <string name="spent_with_budget">Rs. %1$s spent of Rs. %2$s</string>
+    <string name="spent_no_budget">Rs. %1$s spent this month</string>
+    <string name="spent_this_month">Spent this month: Rs. %1$s</string>
+    <string name="over_budget">Over budget by Rs. %1$s</string>
+    <string name="remaining_budget">Rs. %1$s remaining (%2$d%% used)</string>
+    <string name="total_this_month">Total this month: Rs. %1$s</string>
+    <string name="category_amount_format">Rs. %1$s  (%2$d%%)</string>
+    <string name="over_budget_simple">Over budget by Rs. %1$s</string>
+    <string name="remaining_simple">Rs. %1$s remaining</string>
+    <string name="expenses_summary_format">%1$d expenses  •  Rs. %2$s</string>
+    <string name="history_total_format">Total: Rs. %1$s  (%2$d items)</string>
+    <string name="item_amount_format">- Rs. %1$s</string>
+    <string name="item_meta_format">%1$s  •  %2$s</string>
+    <string name="tile_amount_format">Rs. %1$s</string>
+    <string name="tile_toast_format">%1$s: Rs. %2$s this month</string>
+    <string name="category_delete_title">Delete \"%1$s\"?</string>
+    <string name="expense_details_format">Category: %1$s\nDate: %2$s\nAmount: Rs. %3$s\nNote: %4$s</string>
+    <string name="expense_share_format">SpendWise expense: %1$s - Rs. %2$s (%3$s, %4$s)</string>
+    <string name="modules_title">Modules</string>
+    <string name="module_add_expense">Add Expense</string>
+    <string name="module_history">History</string>
+    <string name="module_budget">Budget</string>
+    <string name="module_reports">Reports</string>
+    <string name="module_categories">Categories</string>
+    <string name="module_profile">Profile</string>
+    <string name="msg_coming_soon">%1$s module coming soon</string>
+
+    <!-- Profile -->
+    <string name="label_name">Name</string>
+    <string name="label_email">Email</string>
+    <string name="label_account">Account type</string>
+    <string name="value_student">Student</string>
+    <string name="dark_mode">Dark mode</string>
+    <string name="btn_logout">Logout</string>
+    <string name="btn_back_dashboard">Back to Dashboard</string>
+    <string name="logout_title">Log out?</string>
+    <string name="logout_message">Are you sure you want to log out?</string>
+    <string name="btn_yes_logout">Yes, log out</string>
+
+    <!-- Errors -->
+    <string name="error_name_required">Full name is required</string>
+    <string name="error_name_short">Name must be at least 3 characters</string>
+    <string name="error_email_required">Email is required</string>
+    <string name="error_email_invalid">Enter a valid email address</string>
+    <string name="error_email_exists">This email is already registered</string>
+    <string name="error_email_not_found">No account found with this email</string>
+    <string name="error_password_required">Password is required</string>
+    <string name="error_password_weak">Min 6 characters with letters and numbers</string>
+    <string name="error_confirm_required">Please confirm your password</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_invalid_credentials">Incorrect email or password</string>
+
+    <!-- Expense module -->
+    <string name="add_expense_title">Add expense</string>
+    <string name="hint_title">Title (e.g. Lunch)</string>
+    <string name="hint_amount">Amount (Rs.)</string>
+    <string name="label_category">Category</string>
+    <string name="hint_date">Date</string>
+    <string name="hint_note">Note (optional)</string>
+    <string name="btn_save">Save</string>
+    <string name="error_title_required">Title is required</string>
+    <string name="error_amount_required">Amount is required</string>
+    <string name="error_amount_invalid">Enter an amount greater than 0</string>
+    <string name="msg_expense_saved">Expense saved</string>
+
+    <string name="history_title">Expense history</string>
+    <string name="history_empty">No expenses yet. Tap Add Expense to begin.</string>
+    <string name="history_hint">Long-press an item to delete it</string>
+    <string name="delete_title">Delete expense?</string>
+    <string name="delete_message">This cannot be undone.</string>
+    <string name="btn_delete">Delete</string>
+    <string name="msg_deleted">Deleted</string>
+
+    <string name="budget_title">Monthly budget</string>
+    <string name="hint_budget">Budget for this month (Rs.)</string>
+    <string name="btn_save_budget">Save budget</string>
+    <string name="msg_budget_saved">Budget saved</string>
+    <string name="error_budget_invalid">Enter a valid amount</string>
+    <string name="budget_not_set">No budget set yet</string>
+
+    <string name="reports_title">Monthly report</string>
+    <string name="reports_empty">No spending recorded this month.</string>
+
+    <string name="categories_title">Categories</string>
+    <string name="hint_category">New category</string>
+    <string name="btn_add">Add</string>
+    <string name="categories_hint">Long-press a category to delete it</string>
+    <string name="error_category_required">Enter a category name</string>
+    <string name="error_category_exists">Category already exists</string>
+    <string name="error_last_category">You need at least one category</string>
+
+    <!-- Assignment 3 -->
+    <string name="drawer_open">Open navigation drawer</string>
+    <string name="drawer_close">Close navigation drawer</string>
+    <string name="tab_expenses">Expenses</string>
+    <string name="tab_summary">Summary</string>
+    <string name="tab_categories">Categories</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="menu_add_expense">Add expense</string>
+    <string name="menu_sort">Sort by</string>
+    <string name="sort_newest">Newest first</string>
+    <string name="sort_oldest">Oldest first</string>
+    <string name="sort_highest">Highest amount</string>
+    <string name="sort_lowest">Lowest amount</string>
+    <string name="menu_dark_mode">Toggle dark mode</string>
+    <string name="menu_about">About</string>
+    <string name="menu_edit">Edit</string>
+    <string name="menu_delete">Delete</string>
+    <string name="menu_details">View details</string>
+    <string name="menu_share">Share</string>
+    <string name="menu_duplicate">Duplicate (today)</string>
+    <string name="more_options">More options</string>
+    <string name="edit_expense_title">Edit expense</string>
+    <string name="btn_update">Update</string>
+    <string name="msg_expense_updated">Expense updated</string>
+    <string name="msg_duplicated">Expense duplicated</string>
+    <string name="about_title">About SpendWise</string>
+    <string name="about_message">SpendWise v3.0\nStudent expense tracker\n\nData source: SQLite (local database)\nUI: RecyclerView, GridView, Tabs, Navigation Drawer, Menus</string>
+    <string name="btn_ok">OK</string>
+    <string name="btn_manage_categories">Manage categories</string>
+    <string name="share_chooser">Share expense</string>
+    <string name="by_category">By category</string>
+</resources>
