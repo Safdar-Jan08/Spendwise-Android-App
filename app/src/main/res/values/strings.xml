@@ -169,4 +169,31 @@
     <string name="btn_manage_categories">Manage categories</string>
     <string name="share_chooser">Share expense</string>
     <string name="by_category">By category</string>
+
+    <!-- Assignment 4 -->
+    <string name="nav_sync">Cloud Sync</string>
+    <string name="nav_rates">Exchange Rates</string>
+    <string name="nav_browser">Mini Browser</string>
+    <string name="nav_atm">Nearby ATMs</string>
+    <string name="nav_online_tools">Online tools</string>
+
+    <string name="sync_title">Cloud sync</string>
+    <string name="sync_desc">Back up your expenses to the cloud and restore them on any device. The app works fully offline and syncs when you are online.</string>
+    <string name="btn_upload">Upload to cloud</string>
+    <string name="btn_download">Download from cloud</string>
+    <string name="btn_test_alert">Send test alert</string>
+
+    <string name="rates_title">Exchange rates</string>
+    <string name="rates_desc">Convert your spending using live rates. The last rates are saved for offline use.</string>
+    <string name="hint_convert_amount">Amount in PKR</string>
+    <string name="btn_convert">Convert</string>
+    <string name="btn_refresh_rates">Refresh rates</string>
+
+    <string name="hint_url">Search or enter website</string>
+    <string name="btn_go">Go</string>
+    <string name="btn_web_back">Back</string>
+    <string name="btn_web_forward">Forward</string>
+    <string name="btn_web_reload">Reload</string>
+    <string name="btn_web_help">Help</string>
+
 </resources>

@@ -35,6 +35,33 @@
             android:title="@string/module_profile" />
     </group>
 
+    <item
+        android:id="@+id/section_online"
+        android:title="@string/nav_online_tools">
+        <menu>
+            <group
+                android:id="@+id/group_online"
+                android:checkableBehavior="none">
+                <item
+                    android:id="@+id/nav_sync"
+                    android:icon="@drawable/ic_sync"
+                    android:title="@string/nav_sync" />
+                <item
+                    android:id="@+id/nav_rates"
+                    android:icon="@drawable/ic_currency"
+                    android:title="@string/nav_rates" />
+                <item
+                    android:id="@+id/nav_browser"
+                    android:icon="@drawable/ic_web"
+                    android:title="@string/nav_browser" />
+                <item
+                    android:id="@+id/nav_atm"
+                    android:icon="@drawable/ic_map"
+                    android:title="@string/nav_atm" />
+            </group>
+        </menu>
+    </item>
+
     <group
         android:id="@+id/group_account"
         android:checkableBehavior="none">

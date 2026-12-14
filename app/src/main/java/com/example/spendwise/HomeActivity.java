@@ -1,18 +1,27 @@
 package com.example.spendwise;
 
+import android.Manifest;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.content.ContextCompat;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.viewpager2.widget.ViewPager2;
@@ -31,6 +40,10 @@ public class HomeActivity extends AppCompatActivity {
     private NavigationView navView;
     private ExpenseDb db;
     private UserStore store;
+
+    // Asks for the notification permission (Android 13+)
+    private final ActivityResultLauncher<String> notificationPermission =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> { });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -80,12 +93,22 @@ public class HomeActivity extends AppCompatActivity {
                 }
             }
         });
+
+        requestNotificationPermission();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         navView.setCheckedItem(R.id.nav_home);   // highlight "Home" when coming back
+    }
+
+    private void requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= 33
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
     }
 
     private void fillDrawerHeader() {
@@ -114,6 +137,14 @@ public class HomeActivity extends AppCompatActivity {
             open(CategoriesActivity.class);
         } else if (id == R.id.nav_profile) {
             open(ProfileActivity.class);
+        } else if (id == R.id.nav_sync) {
+            open(SyncActivity.class);
+        } else if (id == R.id.nav_rates) {
+            open(CurrencyActivity.class);
+        } else if (id == R.id.nav_browser) {
+            open(BrowserActivity.class);
+        } else if (id == R.id.nav_atm) {
+            openNearbyAtms();
         } else if (id == R.id.nav_logout) {
             confirmLogout();
         }
@@ -125,6 +156,21 @@ public class HomeActivity extends AppCompatActivity {
 
     private void open(Class<?> target) {
         startActivity(new Intent(HomeActivity.this, target));   // explicit Intent
+    }
+
+    /** Map integration: an implicit Intent opens Google Maps searching for ATMs. */
+    private void openNearbyAtms() {
+        Uri geo = Uri.parse("geo:0,0?q=" + Uri.encode("ATM near me"));
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, geo));
+        } catch (ActivityNotFoundException e) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW,
+                        Uri.parse("https://www.google.com/maps/search/ATM+near+me")));
+            } catch (ActivityNotFoundException e2) {
+                Toast.makeText(this, "No maps app or browser found", Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 
     // ================= OPTIONS MENU =================

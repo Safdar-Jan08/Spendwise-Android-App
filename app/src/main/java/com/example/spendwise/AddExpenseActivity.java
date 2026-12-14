@@ -144,6 +144,7 @@ public class AddExpenseActivity extends AppCompatActivity {
             Toast.makeText(this, R.string.msg_expense_updated, Toast.LENGTH_SHORT).show();
         } else {
             db.addExpense(title, amount, category, date, note);
+            NotificationHelper.checkBudget(this, db);
             Toast.makeText(this, R.string.msg_expense_saved, Toast.LENGTH_SHORT).show();
         }
         finish();
