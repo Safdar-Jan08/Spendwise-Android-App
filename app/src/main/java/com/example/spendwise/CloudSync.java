@@ -36,7 +36,7 @@ public final class CloudSync {
 
     /** One cloud folder per user, e.g. /users/student_uni_edu.json */
     private static String userUrl(UserStore store) {
-        String base = FIREBASE_URL.endsWith("https://spendwise-b8bcb-default-rtdb.firebaseio.com")
+        String base = FIREBASE_URL.endsWith("/")
                 ? FIREBASE_URL.substring(0, FIREBASE_URL.length() - 1) : FIREBASE_URL;
         String key = store.getEmail().toLowerCase(Locale.US).replaceAll("[^a-z0-9]", "_");
         return base + "/users/" + key + ".json";

@@ -1,17 +1,24 @@
 package com.example.spendwise;
 
 import android.app.DatePickerDialog;
+import android.net.Uri;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
+import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.text.TextRecognition;
+import com.google.mlkit.vision.text.TextRecognizer;
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -19,6 +26,8 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class AddExpenseActivity extends AppCompatActivity {
 
@@ -30,6 +39,11 @@ public class AddExpenseActivity extends AppCompatActivity {
 
     private final Calendar calendar = Calendar.getInstance();
     private final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+
+    private final ActivityResultLauncher<String> pickerLauncher =
+            registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
+                if (uri != null) processReceiptImage(uri);
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -90,9 +104,74 @@ public class AddExpenseActivity extends AppCompatActivity {
         etTitle.addTextChangedListener(new ValidationUtils.SimpleTextWatcher(tilTitle));
         etAmount.addTextChangedListener(new ValidationUtils.SimpleTextWatcher(tilAmount));
 
+        MaterialButton btnScan = findViewById(R.id.btnScan);
+        if (btnScan != null) {
+            btnScan.setOnClickListener(v -> pickerLauncher.launch("image/*"));
+        }
+
         etDate.setOnClickListener(v -> showDatePicker());
         btnSave.setOnClickListener(v -> saveExpense());
         findViewById(R.id.btnCancel).setOnClickListener(v -> finish());
+    }
+
+    private void processReceiptImage(Uri uri) {
+        Toast.makeText(this, R.string.msg_scanning_receipt, Toast.LENGTH_SHORT).show();
+        try {
+            InputImage image = InputImage.fromFilePath(this, uri);
+            TextRecognizer recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+            recognizer.process(image)
+                    .addOnSuccessListener(visionText -> parseReceiptText(visionText.getText()))
+                    .addOnFailureListener(e -> Toast.makeText(this, R.string.msg_ai_failed, Toast.LENGTH_SHORT).show());
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.msg_ai_failed, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void parseReceiptText(String fullText) {
+        if (fullText == null || fullText.trim().isEmpty()) {
+            Toast.makeText(this, R.string.msg_ai_failed, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String[] lines = fullText.split("\n");
+        String detectedTitle = "";
+        double detectedAmount = 0.0;
+
+        for (String l : lines) {
+            String line = l.trim();
+            if (line.length() >= 3 && !line.matches(".*\\d{5,}.*")) {
+                detectedTitle = line;
+                break;
+            }
+        }
+
+        Pattern pattern = Pattern.compile("(\\d+[.,]\\d{2})|(\\b\\d{2,6}\\b)");
+        Matcher matcher = pattern.matcher(fullText);
+        while (matcher.find()) {
+            try {
+                String valStr = matcher.group().replace(",", "");
+                double val = Double.parseDouble(valStr);
+                if (val > detectedAmount && val < 1000000) {
+                    detectedAmount = val;
+                }
+            } catch (Exception ignored) { }
+        }
+
+        if (!detectedTitle.isEmpty()) {
+            etTitle.setText(detectedTitle);
+        }
+        if (detectedAmount > 0) {
+            etAmount.setText(detectedAmount == Math.floor(detectedAmount)
+                    ? String.valueOf((long) detectedAmount) : String.valueOf(detectedAmount));
+        }
+
+        if (!detectedTitle.isEmpty() || detectedAmount > 0) {
+            Toast.makeText(this, getString(R.string.msg_ai_success,
+                    detectedTitle.isEmpty() ? "Receipt" : detectedTitle,
+                    ExpenseDb.money(detectedAmount)), Toast.LENGTH_LONG).show();
+        } else {
+            Toast.makeText(this, R.string.msg_ai_failed, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void showDatePicker() {

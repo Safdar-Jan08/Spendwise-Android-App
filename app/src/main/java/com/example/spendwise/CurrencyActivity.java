@@ -51,7 +51,9 @@ public class CurrencyActivity extends AppCompatActivity {
         container = findViewById(R.id.containerRates);
 
         // Start with this month's spending
-        double spent = new ExpenseDb(this).getMonthTotal(ExpenseDb.currentMonth());
+        ExpenseDb db = new ExpenseDb(this);
+        double spent = db.getMonthTotal(ExpenseDb.currentMonth());
+        db.close();
         etConvert.setText(spent > 0 ? String.valueOf(Math.round(spent)) : "1000");
 
         findViewById(R.id.btnConvert).setOnClickListener(v -> showConversions());

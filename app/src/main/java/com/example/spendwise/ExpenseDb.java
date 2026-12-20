@@ -180,9 +180,10 @@ public class ExpenseDb extends SQLiteOpenHelper {
     }
 
     public boolean addCategory(String name) {
+        if (name == null || name.trim().isEmpty()) return false;
         ContentValues v = new ContentValues();
-        v.put("name", name);
-        return getWritableDatabase().insert("categories", null, v) != -1;
+        v.put("name", name.trim());
+        return getWritableDatabase().insertWithOnConflict("categories", null, v, SQLiteDatabase.CONFLICT_IGNORE) != -1;
     }
 
     public void deleteCategory(String name) {

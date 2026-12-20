@@ -196,4 +196,9 @@
     <string name="btn_web_reload">Reload</string>
     <string name="btn_web_help">Help</string>
 
+    <!-- AI OCR -->
+    <string name="btn_scan_receipt">AI Scan Receipt (OCR)</string>
+    <string name="msg_scanning_receipt">Scanning receipt with AI OCR...</string>
+    <string name="msg_ai_success">AI extracted: %1$s (Rs. %2$s)</string>
+    <string name="msg_ai_failed">Could not extract text from receipt.</string>
 </resources>

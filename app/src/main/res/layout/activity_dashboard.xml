@@ -116,7 +116,7 @@
                         android:layout_height="48dp"
                         android:contentDescription="@string/module_add_expense"
                         android:src="@drawable/ic_add"
-                        android:tint="@color/primary" />
+                        app:tint="@color/primary" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -156,7 +156,7 @@
                         android:layout_height="48dp"
                         android:contentDescription="@string/module_history"
                         android:src="@drawable/ic_history"
-                        android:tint="@color/primary" />
+                        app:tint="@color/primary" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -196,7 +196,7 @@
                         android:layout_height="48dp"
                         android:contentDescription="@string/module_budget"
                         android:src="@drawable/ic_budget"
-                        android:tint="@color/primary" />
+                        app:tint="@color/primary" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -236,7 +236,7 @@
                         android:layout_height="48dp"
                         android:contentDescription="@string/module_reports"
                         android:src="@drawable/ic_reports"
-                        android:tint="@color/primary" />
+                        app:tint="@color/primary" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -276,7 +276,7 @@
                         android:layout_height="48dp"
                         android:contentDescription="@string/module_categories"
                         android:src="@drawable/ic_categories"
-                        android:tint="@color/primary" />
+                        app:tint="@color/primary" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -316,7 +316,7 @@
                         android:layout_height="48dp"
                         android:contentDescription="@string/module_profile"
                         android:src="@drawable/ic_profile"
-                        android:tint="@color/primary" />
+                        app:tint="@color/primary" />
 
                     <TextView
                         android:layout_width="wrap_content"

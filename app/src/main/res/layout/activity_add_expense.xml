@@ -20,6 +20,17 @@
             android:layout_height="wrap_content"
             android:text="@string/add_expense_title" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnScan"
+            style="@style/SpendWiseOutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="16dp"
+            android:text="@string/btn_scan_receipt"
+            app:icon="@drawable/ic_scan"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp" />
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilTitle"
             style="@style/SpendWiseField"
